@@ -41,6 +41,16 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(ApiResponsePattern.failure(ex.getMessage()));
     }
 
+    @ExceptionHandler(ForbiddenException.class)
+    public ResponseEntity<ApiResponsePattern<Object>> handleForbiddenException(ForbiddenException ex) {
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(ApiResponsePattern.failure(ex.getMessage()));
+    }
+
+    @ExceptionHandler(BusinessRuleViolationException.class)
+    public ResponseEntity<ApiResponsePattern<Object>> handleBusinessRuleViolationException(ForbiddenException ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(ApiResponsePattern.failure(ex.getMessage()));
+    }
+
     // 409 - DB-level conflict (FK violation on delete, unique constraint on insert, etc.)
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ApiResponsePattern<Object>> handleDataIntegrityViolation(DataIntegrityViolationException ex) {

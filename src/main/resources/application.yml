@@ -1,18 +1,13 @@
 spring:
   application:
     name: firststudyProject
-
   datasource:
-    url: jdbc:postgresql://db.slwuqkexpmwhifdykomw.supabase.co:5432/postgres?user=postgres
-    username: postgres
+    url: >-
+      jdbc:postgresql://aws-1-ap-northeast-2.pooler.supabase.com:5432/postgres
+    username: postgres.slwuqkexpmwhifdykomw
     password: ingtW3fw8cBvXVbl
-#    url: jdbc:postgresql://localhost:5432/postgres
-#    username: postgres
-#    password: CryPmin@436AMShar
     driver-class-name: org.postgresql.Driver
     hikari:
-      # HikariCP – optimized for Supabase
-#      connection-test-query: SELECT 1
       minimum-idle: 1
       maximum-pool-size: 5
       idle-timeout: 180000
@@ -20,12 +15,10 @@ spring:
       keepalive-time: 60000
       validation-timeout: 5000
       connection-timeout: 30000
-
   security:
     user:
       name: CryPmin@436AMShar
       password: $2a$10$3qMjV2Aw6FwZGNSZnDwqZ.74tBgv9sGVy2zHR/CNlQp0rlfZWMdyW
-
   jpa:
     hibernate:
       ddl-auto: none
@@ -36,7 +29,6 @@ spring:
         dialect: org.hibernate.dialect.PostgreSQLDialect
         connection:
           handling_mode: DELAYED_ACQUISITION_AND_RELEASE_AFTER_TRANSACTION
-        # Critical for Supabase PgBouncer
         jdbc:
           lob:
             non_contextual_creation: true
@@ -44,17 +36,11 @@ spring:
         format_sql: true
         order_inserts: true
         order_updates: true
-
   web:
     resources:
       add-mappings: false
-
-  # mvc:
-  #   throw-exception-if-no-handler-found: true
-
 server:
-  port: ${PORT:8080}
-
+  port: '${PORT:8080}'
 management:
   endpoints:
     web:
@@ -63,7 +49,6 @@ management:
   endpoint:
     health:
       show-details: always
-
 logging:
   level:
     org:

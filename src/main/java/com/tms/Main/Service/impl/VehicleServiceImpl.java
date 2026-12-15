@@ -42,7 +42,7 @@ import java.util.stream.Collectors;
 @Slf4j
 @Service
 public class VehicleServiceImpl {
-    private ValidColumns validColumns;
+    private final ValidColumns validColumns;
     private final VehicleMapper vehicleMapper;
     private final ObjectMapper objectMapper;
 

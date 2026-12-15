@@ -29,6 +29,7 @@ public interface GroupMapper {
     @Mapping(target = "globalGroup", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
     @Mapping(target = "updatedAt", ignore = true)
+    @Mapping(target = "isDefault", ignore = true)
     Group toEntity(GroupRequestDTO request);
 
     List<GroupResponseDTO> toDTOList(List<Group> groups);
