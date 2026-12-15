@@ -43,6 +43,7 @@ public final class ValidColumns {
             "isGstApplicable",
             "hsnSac",
             "gstRate",
+            "gstRegType",
             "typeOfSupply"
 
     );

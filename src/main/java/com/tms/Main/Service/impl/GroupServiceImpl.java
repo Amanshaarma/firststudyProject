@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import com.tms.Main.Expection.ForbiddenException;
 import com.tms.Main.util.ValidColumns;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -54,7 +55,7 @@ public class GroupServiceImpl implements GroupService {
 		CompanyProfiles companyProfile = companyProfileRepository.findById(request.getCompanyId()).orElseThrow(
 				() -> new ResourceNotFoundException("Company not found with id: " + request.getCompanyId()));
 
-		// 2. ✅ Duplicate group name check within same company
+		// 2. Duplicate group name check within same company
 		if (groupRepository.existsByGroupNameAndCompanyProfileCompanyId(request.getGroupName(),
 				request.getCompanyId())) {
 			throw new DuplicateResourceException("Group already exists: " + request.getGroupName());
@@ -63,8 +64,9 @@ public class GroupServiceImpl implements GroupService {
 		// 3. Map RequestDTO → Entity
 		Group group = groupMapper.toEntity(request);
 		group.setCompanyProfile(companyProfile);
+		group.setIsDefault(false);   // groups created via API are not default groups
 
-		// 4. ✅ Parent group — check exists AND belongs to same company
+		// 4. Parent group — check exists AND belongs to same company
 		if (request.getParentGroupId() != null  && request.getParentGroupId() > 0) {						
 
 			// Check parent exists in same company
@@ -80,7 +82,7 @@ public class GroupServiceImpl implements GroupService {
 			group.setParentGroup(parentGroup);
 		}
 
-		// 5. ✅ GlobalGroup — check exists in GlobalGroups table
+		// 5. GlobalGroup — check exists in GlobalGroups table
 		if (request.getGlobalGroupId() != null) {
 			GlobalGroup globalGroup = globalGroupRepository.findById(request.getGlobalGroupId())
 					.orElseThrow(() -> new ResourceNotFoundException(
@@ -133,6 +135,10 @@ public class GroupServiceImpl implements GroupService {
 		Group group = groupRepository.findById(groupId)
 				.orElseThrow(() -> new ResourceNotFoundException("Group not found with id: " + groupId));
 
+		if (Boolean.TRUE.equals(group.getIsDefault())) {
+			throw new ForbiddenException("Default groups cannot be modified or deleted");
+		}
+
 		boolean hasChildren = groupRepository.existsByParentGroup_GroupId(groupId);
 		if (hasChildren) {
 			throw new BusinessRuleViolationException(
@@ -147,8 +153,14 @@ public class GroupServiceImpl implements GroupService {
     public GroupResponseDTO     updateGroup(GroupRequestDTO request,Long groupId) {
         Group group = groupRepository.findById(groupId)
                 .orElseThrow(() -> new ResourceNotFoundException("Group not found with id: " + groupId));
+
+		if (Boolean.TRUE.equals(group.getIsDefault())) {
+			throw new ForbiddenException("Default groups cannot be modified or deleted");
+		}
+
         GlobalGroup globalGroup = globalGroupRepository.findById(request.getGlobalGroupId()).orElseThrow(
                 () -> new ResourceNotFoundException("Group not found with id: " + groupId));
+
         Group parentGroup = null;
         if(request.getParentGroupId() != null && request.getParentGroupId() > 0)
         {

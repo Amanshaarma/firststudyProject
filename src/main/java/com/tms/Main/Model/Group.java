@@ -60,7 +60,7 @@ public class Group {
 	@Column(name = "updated_at")
 	private LocalDateTime updatedAt;
 
-    @Column(name = "is_default")
+    @Column(name = "is_default", nullable = false)
     private Boolean isDefault;
 
 
@@ -68,6 +68,9 @@ public class Group {
 	protected void onCreate() {
 		this.createdAt = LocalDateTime.now();
 		this.updatedAt = LocalDateTime.now();
+		if (this.isDefault == null) {
+			this.isDefault = false;
+		}
 	}
 
 	@PreUpdate
