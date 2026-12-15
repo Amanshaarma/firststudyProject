@@ -39,7 +39,7 @@ spring:
     resources:
       add-mappings: false
 server:
-  port: '${PORT:8080}'
+  port: ${PORT:8080}
 management:
   endpoints:
     web:
