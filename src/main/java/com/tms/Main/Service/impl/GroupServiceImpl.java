@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.Set;
 
 import com.tms.Main.Expection.ForbiddenException;
+import com.tms.Main.Expection.ResourceNotFoundException;
 import com.tms.Main.util.ValidColumns;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -14,9 +15,7 @@ import org.springframework.stereotype.Service;
 
 import com.tms.Main.Dto.GroupRequestDTO;
 import com.tms.Main.Dto.GroupResponseDTO;
-import com.tms.Main.Expection.BusinessRuleViolationException;
-import com.tms.Main.Expection.DuplicateResourceException;
-import com.tms.Main.Expection.ResourceNotFoundException;
+import com.tms.Main.Expection.ConflictException;
 import com.tms.Main.Mapper.GroupMapper;
 import com.tms.Main.Model.CompanyProfiles;
 import com.tms.Main.Model.GlobalGroup;
@@ -58,7 +57,7 @@ public class GroupServiceImpl implements GroupService {
 		// 2. Duplicate group name check within same company
 		if (groupRepository.existsByGroupNameAndCompanyProfileCompanyId(request.getGroupName(),
 				request.getCompanyId())) {
-			throw new DuplicateResourceException("Group already exists: " + request.getGroupName());
+			throw new ConflictException("Group already exists: " + request.getGroupName());
 		}
 
 		// 3. Map RequestDTO → Entity
@@ -141,7 +140,7 @@ public class GroupServiceImpl implements GroupService {
 
 		boolean hasChildren = groupRepository.existsByParentGroup_GroupId(groupId);
 		if (hasChildren) {
-			throw new BusinessRuleViolationException(
+			throw new ConflictException(
 					"Cannot delete group '" + group.getGroupName() + "' because it has child groups.");
 		}
 

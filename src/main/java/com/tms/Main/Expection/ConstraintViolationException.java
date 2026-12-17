@@ -1,14 +1,18 @@
 package com.tms.Main.Expection;
 
+import lombok.Getter;
+import org.springframework.http.HttpStatus;
+
 import javax.xml.transform.sax.SAXResult;
 
-public class ConstraintViolationException  extends  RuntimeException
-{
-    private final String errorCode;
+@Getter
+public class ConstraintViolationException extends RuntimeException {
 
+    private final HttpStatus status;
 
-    public ConstraintViolationException(String message, String errorCode) {
+    public ConstraintViolationException(String message, HttpStatus status) {
         super(message);
-        this.errorCode = errorCode;
+        this.status = status;
     }
+
 }

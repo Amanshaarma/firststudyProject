@@ -1,7 +1,7 @@
 package com.tms.Main.Service.impl;
 
 import com.tms.Main.Dto.CityDTO;
-import com.tms.Main.Expection.DuplicateResourceException;
+import com.tms.Main.Expection.ConflictException;
 import com.tms.Main.Expection.ResourceNotFoundException;
 import com.tms.Main.Mapper.CityMapper;
 import com.tms.Main.Model.IndianCities;
@@ -48,7 +48,7 @@ public class IndianCitiesImpl implements IIndianCities{
 
         // Check if city already exists
         if (indianCitiesRepo.findByCityName(request.getCityName()).isPresent()) {
-            throw new DuplicateResourceException("City already exists: " + request.getCityName());
+            throw new ConflictException("City already exists: " + request.getCityName());
         }
 
         // RequestDTO → Entity (MapStruct)

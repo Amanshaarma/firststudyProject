@@ -1,6 +1,7 @@
 package com.tms.Main.Service.impl;
 
 import com.tms.Main.Expection.ResourceNotFoundException;
+import com.tms.Main.Expection.UnprocessableContentException;
 import com.tms.Main.Model.LrBook;
 import com.tms.Main.Model.Trip;
 import com.tms.Main.Repository.LrBookRepository;
@@ -25,7 +26,7 @@ public class LrBookImpl implements LrBookService
     public boolean updateLrBookTripId(Trip trip, List<Long> lrBookIds) {
 
         if (trip == null || trip.getTripId() == null) {
-            throw new IllegalArgumentException("Trip is required");
+            throw new UnprocessableContentException("Trip is required");
         }
 
         if (lrBookIds == null || lrBookIds.isEmpty()) {

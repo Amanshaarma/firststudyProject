@@ -4,8 +4,10 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tms.Main.Dto.VehicleRequest;
 import com.tms.Main.Dto.VehicleResponseDTO;
+import com.tms.Main.Expection.ConflictException;
 import com.tms.Main.Expection.ConstraintViolationException;
-import com.tms.Main.Expection.DuplicateResourceException;
+import com.tms.Main.Expection.ResourceNotFoundException;
+import com.tms.Main.Expection.UnprocessableContentException;
 import com.tms.Main.Mapper.VehicleMapper;
 import com.tms.Main.Model.Vehicle;
 import com.tms.Main.Model.Ledger;
@@ -16,16 +18,15 @@ import com.tms.Main.Repository.VehicleRepository;
 import com.tms.Main.util.ValidColumns;
 import jakarta.validation.ValidationException;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.tms.Main.Expection.ResourceNotFoundException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 /**
  * Vehicle Service - Business Logic Layer
@@ -81,10 +82,10 @@ public class VehicleServiceImpl {
         validateCompanyExists(companyId);
 
         if (page < 0 || size <= 0) {
-            throw new IllegalArgumentException("page must be >= 0 and size must be > 0");
+            throw new UnprocessableContentException("page must be >= 0 and size must be > 0");
         }
         if (size > MAX_PAGE_SIZE) {
-            throw new IllegalArgumentException("Page size must not exceed " + MAX_PAGE_SIZE);
+            throw new UnprocessableContentException("Page size must not exceed " + MAX_PAGE_SIZE);
         }
 
         Pageable pageable = PageRequest.of(page, size, Sort.by("vehicleNo").ascending());
@@ -170,7 +171,10 @@ public class VehicleServiceImpl {
             validateCompanyExists(request.getCompanyId());
 
         if (request.getCompanyId() != null && !vehicle.getCompanyId().equals(request.getCompanyId())) {
-            throw new ValidationException("Cannot change companyId for an existing vehicle" + " COMPANY_ID_IMMUTABLE");
+            throw new ConstraintViolationException(
+                    "Cannot change companyId for an existing vehicle.",
+                    HttpStatus.CONFLICT
+            );
         }
 
         // Only re-check duplicate if vehicleNo actually changed (case-insensitive compare)
@@ -206,7 +210,7 @@ public class VehicleServiceImpl {
 
         long tripCount = tripRepository.countByVehicleId(vehicleId);
         if (tripCount > 0) {
-            throw new ConstraintViolationException("Cannot delete vehicle: " + tripCount + " trip(s) reference this vehicle" + "VEHICLE_HAS_DEPENDENT_TRIPS" + "trips", "409");
+            throw new ConflictException("Cannot delete vehicle: " + tripCount + " trip(s) reference this vehicle" + "VEHICLE_HAS_DEPENDENT_TRIPS" + "trips");
         }
 
         vehicleRepository.delete(vehicle);
@@ -226,7 +230,7 @@ public class VehicleServiceImpl {
      */
     private void validateCompanyExists(Long companyId) {
         if (companyId == null || companyId <= 0) {
-            throw new ValidationException("companyId must be a positive number" + " INVALID_COMPANY_ID");
+            throw new UnprocessableContentException("companyId must be a positive number" + " INVALID_COMPANY_ID");
         }
         if (!companyRepository.existsById(companyId)) {
             throw new ResourceNotFoundException("Company not found with ID: " + companyId + " COMPANY_NOT_FOUND");
@@ -240,17 +244,17 @@ public class VehicleServiceImpl {
         Ledger ledger = ledgerRepository.findById(ledgerId).orElseThrow(() -> new ResourceNotFoundException("Ledger not found with ID: " + ledgerId + " LEDGER_NOT_FOUND"));
 
         if (!ledger.getCompanyProfile().getCompanyId().equals(companyId)) {
-            throw new ValidationException("ownerLedgerId " + ledgerId + " does not belong to companyId " + companyId + " LEDGER_COMPANY_MISMATCH");
+            throw new ResourceNotFoundException("ownerLedgerId " + ledgerId + " does not belong to companyId " + companyId + " LEDGER_COMPANY_MISMATCH");
         }
     }
 
     private void checkVehicleNoDuplicate(Long companyId, String vehicleNo) {
         if (vehicleNo == null || vehicleNo.trim().isEmpty()) {
-            throw new ValidationException("vehicleNo cannot be null or empty" + " VEHICLE_NO_REQUIRED");
+            throw new UnprocessableContentException("vehicleNo cannot be null or empty" + " VEHICLE_NO_REQUIRED");
         }
         boolean exists = vehicleRepository.findByCompanyIdAndVehicleNoIgnoreCase(companyId, vehicleNo.trim()).isPresent();
         if (exists) {
-            throw new DuplicateResourceException("Vehicle with number '" + vehicleNo + "' already exists for this company" + " VEHICLE_NO_DUPLICATE");
+            throw new ConflictException("Vehicle with number '" + vehicleNo + "' already exists for this company" + " VEHICLE_NO_DUPLICATE");
         }
     }
 

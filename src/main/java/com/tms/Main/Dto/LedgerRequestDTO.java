@@ -50,7 +50,13 @@ public class LedgerRequestDTO {
 	private String mobileNo;
 	private String emailId;
 	private String gstNo;
+
+	@Pattern(
+			regexp = "^$|^[A-Z]{5}[0-9]{4}[A-Z]$",
+			message = "Invalid PAN number"
+	)
 	private String panNo;
+
 	private String bankAcNo;
 	private String ifscCode;
 	private String bankName;
