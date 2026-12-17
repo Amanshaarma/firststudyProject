@@ -46,8 +46,6 @@ public class GroupInitializationService {
         pending.add(build(customer, ggLiabilities, "Sundry Creditors", currentLiabilities, GroupType.PS));
         pending.add(build(customer, ggLiabilities, "Duties & Taxes", currentLiabilities, GroupType.DT));
 
-        pending.add(build(customer, ggEquity, "Equity", null, GroupType.G));
-
         Group expenses = build(customer, ggExpenses, "Expenses", null, GroupType.G);
         pending.add(expenses);
         pending.add(build(customer, ggExpenses, "Direct Expenses", expenses, GroupType.E));

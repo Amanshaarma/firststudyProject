@@ -2,7 +2,7 @@ package com.tms.Main.Service.impl;
 
 import com.tms.Main.Dto.CompanyRequestDTO;
 import com.tms.Main.Dto.CompanyResponseDTO;
-import com.tms.Main.Expection.DuplicateResourceException;
+import com.tms.Main.Expection.ConflictException;
 import com.tms.Main.Expection.ResourceNotFoundException;
 import com.tms.Main.Mapper.CompanyMapper;
 import com.tms.Main.Model.CompanyProfiles;
@@ -45,19 +45,19 @@ public class CompanyServiceImpl implements CompanyService {
 
 		// 2. Duplicate checks
 		if (companyRepository.findByEmailId(request.getEmailId()).isPresent()) {
-			throw new DuplicateResourceException("Email already registered: " + request.getEmailId());
+			throw new ConflictException("Email already registered: " + request.getEmailId());
 		}
 
 		if (companyRepository.findByMobileNo(request.getMobileNo()).isPresent()) {
-			throw new DuplicateResourceException("Mobile number already registered: " + request.getMobileNo());
+			throw new ConflictException("Mobile number already registered: " + request.getMobileNo());
 		}
 
 		if (companyRepository.findByPanNumber(request.getPanNumber()).isPresent()) {
-			throw new DuplicateResourceException("PAN already registered: " + request.getPanNumber());
+			throw new ConflictException("PAN already registered: " + request.getPanNumber());
 		}
 
 		if (request.getGstNo() != null && companyRepository.findByGstNo(request.getGstNo()).isPresent()) {
-			throw new DuplicateResourceException("GST number already registered: " + request.getGstNo());
+			throw new ConflictException("GST number already registered: " + request.getGstNo());
 		}
 
 		// 3. Map RequestDTO → Entity

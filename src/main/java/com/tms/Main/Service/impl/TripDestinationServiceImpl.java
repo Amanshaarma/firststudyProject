@@ -1,6 +1,7 @@
 package com.tms.Main.Service.impl;
 
 import com.tms.Main.Expection.ResourceNotFoundException;
+import com.tms.Main.Expection.UnprocessableContentException;
 import com.tms.Main.Model.IndianCities;
 import com.tms.Main.Model.Trip;
 import com.tms.Main.Model.TripDestination;
@@ -64,7 +65,7 @@ import java.util.stream.IntStream;
                     if (tripDestinationRepository
                             .existsByTripTripIdAndCityId(tripId, cityId)) {
 
-                        throw new IllegalArgumentException(
+                        throw new UnprocessableContentException(
                                 "City " + cityId +
                                         " is already added to this trip"
                         );
@@ -120,7 +121,7 @@ import java.util.stream.IntStream;
                             cityId
                     )) {
 
-                throw new IllegalArgumentException(
+                throw new UnprocessableContentException(
                         "City is already added to this trip"
                 );
             }

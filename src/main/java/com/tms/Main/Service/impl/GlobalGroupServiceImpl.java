@@ -1,5 +1,7 @@
 package com.tms.Main.Service.impl;
 
+import com.tms.Main.Expection.ConflictException;
+import com.tms.Main.Expection.ResourceNotFoundException;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -9,8 +11,6 @@ import org.springframework.stereotype.Service;
 
 import com.tms.Main.Dto.GlobalGroupRequestDTO;
 import com.tms.Main.Dto.GlobalGroupResponseDTO;
-import com.tms.Main.Expection.DuplicateResourceException;
-import com.tms.Main.Expection.ResourceNotFoundException;
 import com.tms.Main.Mapper.GlobalGroupMapper;
 import com.tms.Main.Model.GlobalGroup;
 import com.tms.Main.Repository.GlobalGroupRepository;
@@ -37,7 +37,7 @@ public class GlobalGroupServiceImpl implements GlobalGroupService {
 
 		// Duplicate check
 		if (globalGroupRepository.existsByGroupName(request.getGroupName())) {
-			throw new DuplicateResourceException("Global group already exists: " + request.getGroupName());
+			throw new ConflictException("Global group already exists: " + request.getGroupName());
 		}
 
 		GlobalGroup globalGroup = globalGroupMapper.toEntity(request);

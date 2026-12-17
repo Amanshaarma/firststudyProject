@@ -3,13 +3,13 @@ package com.tms.Main.Service.impl;
 import java.time.LocalDate;
 import java.util.List;
 
+import com.tms.Main.Expection.ConflictException;
+import com.tms.Main.Expection.ResourceNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.tms.Main.Dto.UserRequestDTO;
 import com.tms.Main.Dto.UserResponseDTO;
-import com.tms.Main.Expection.DuplicateResourceException;
-import com.tms.Main.Expection.ResourceNotFoundException;
 import com.tms.Main.Mapper.UserMapper;
 import com.tms.Main.Model.User;
 import com.tms.Main.Repository.UserRepository;
@@ -38,7 +38,7 @@ public class UserServiceImpl implements UserService {
 
 		// 1. Duplicate username check
 		if (userRepository.existsByUserName(request.getUserName())) {
-			throw new DuplicateResourceException("Username already exists: " + request.getUserName());
+			throw new ConflictException("Username already exists: " + request.getUserName());
 		}
 
 		// 2. RequestDTO → Entity

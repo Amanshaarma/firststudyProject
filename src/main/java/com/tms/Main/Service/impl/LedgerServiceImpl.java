@@ -2,8 +2,7 @@ package com.tms.Main.Service.impl;
 
 import com.tms.Main.Dto.LedgerRequestDTO;
 import com.tms.Main.Dto.LedgerResponseDTO;
-import com.tms.Main.Expection.BadRequestException;
-import com.tms.Main.Expection.DuplicateResourceException;
+import com.tms.Main.Expection.ConflictException;
 import com.tms.Main.Expection.ResourceNotFoundException;
 import com.tms.Main.Mapper.LedgerMapper;
 import com.tms.Main.Model.CompanyProfiles;
@@ -111,13 +110,13 @@ public class LedgerServiceImpl implements LedgerService {
 				.orElseThrow(() -> new ResourceNotFoundException("Group not found: " + request.getGroupId()));
 
 		if (!group.getCompanyProfile().getCompanyId().equals(request.getCompanyId())) {
-			throw new BadRequestException("Group does not belong to company: " + request.getCompanyId());
+			throw new ResourceNotFoundException("Group does not belong to company: " + request.getCompanyId());
 		}
 
 		// 3. Duplicate ledger name in same company
 		if (ledgerRepository.existsByLedgerNameAndCompanyProfileCompanyId(request.getLedgerName(),
 				request.getCompanyId())) {
-			throw new DuplicateResourceException("Ledger already exists: " + request.getLedgerName());
+			throw new ConflictException("Ledger already exists: " + request.getLedgerName());
 		}
 
 		// 4. Map & save
@@ -142,13 +141,13 @@ public class LedgerServiceImpl implements LedgerService {
 				.orElseThrow(() -> new ResourceNotFoundException("Group not found: " + request.getGroupId()));
 
 		if (!group.getCompanyProfile().getCompanyId().equals(request.getCompanyId())) {
-			throw new BadRequestException("Group does not belong to company: " + request.getCompanyId());
+			throw new ResourceNotFoundException("Group does not belong to company: " + request.getCompanyId());
 		}
 
 		// 3. Duplicate check — exclude current ledger
 		if (!ledger.getLedgerName().equals(request.getLedgerName()) && ledgerRepository
 				.existsByLedgerNameAndCompanyProfileCompanyId(request.getLedgerName(), request.getCompanyId())) {
-			throw new DuplicateResourceException("Ledger already exists: " + request.getLedgerName());
+			throw new ConflictException("Ledger already exists: " + request.getLedgerName());
 		}
 
 		// 4. Update fields
