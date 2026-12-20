@@ -42,7 +42,7 @@ public class LrBook {
     @NotBlank
     @Size(max = 50)
     @Pattern(regexp = "^[A-Za-z0-9/\\-]+$", message = "lrNo may contain letters, digits, '/' and '-'")
-    private Long lrNo;
+    private String lrNo;
 
     @Column(name = "vehicle_id")
     private Long vehicleId;

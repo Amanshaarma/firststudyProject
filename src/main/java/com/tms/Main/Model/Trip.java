@@ -108,17 +108,12 @@ public class Trip {
     @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
 
-    @Column(name = "dispatch_details_id")
-    private Long dispatchDetailsId;
-
-    @Column(name = "material_inv_id")
-    private Long materialInvId;
+    @Column(name = "vehicle_billing_id")
+    private Long vehicleBillingId;
 
     @Column(name = "receipt_details_id")
     private Long receiptDetailsId;
 
-    @Column(name = "e_way_bill_id")
-    private Long eWayBillId;
 
     @Column(name = "party_billing_details_id")
     private Long partyBillingDetailsId;
@@ -126,17 +121,14 @@ public class Trip {
     @Column(name = "supplier_billing_details_id")
     private Long supplierBillingDetailsId;
 
-    @Column(name = "pod_rcv_id")
-    private Long podRcvId;
-
-    @Column(name = "pod_submit_id")
-    private Long podSubmitId;
-
-    @Column(name = "ul_point_id")
-    private Long ulPointId;
-
-    @Column(name = "trip_completed_id")
-    private Long tripCompletedId;
+//    @Column(name = "pod_rcv_id")
+//    private Long podRcvId;
+//
+//    @Column(name = "pod_submit_id")
+//    private Long podSubmitId;
+//
+//    @Column(name = "ul_point_id")
+//    private Long ulPointId;
 
     @Column(name = "from_city_id", nullable = false)
     private Long fromCityId;

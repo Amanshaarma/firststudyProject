@@ -44,8 +44,8 @@ public class ReceiptDetails {
     @Column(name = "updated_at", nullable = false)
     private OffsetDateTime updatedAt;
 
-    @Column(name = "trip_id", nullable = false)
-    private Long tripId;
+//    @Column(name = "trip_id", nullable = false)
+//    private Long tripId;
 
     @PrePersist
     protected void onCreate() {

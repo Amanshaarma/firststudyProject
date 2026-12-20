@@ -21,6 +21,7 @@ public class TripDetailsServiceImpl implements TripDetailsService {
         private final TripStatusService tripStatusService;
         private  final  TripDestinationService tripDestinationService;
         private final  BillingDetailsService billingDetailsService;
+        private  final VehicleBillingService vehicleBillingService;
 
 
         public Trip createTrip(
@@ -40,7 +41,15 @@ public class TripDetailsServiceImpl implements TripDetailsService {
             if(supplierBilling != 0){
                 trip.setSupplierBillingDetailsId(supplierBilling);
             }
-
+            Long vehicleBillingId = vehicleBillingService.create(request.getVehicleBillingRequest()).getId();
+            if(vehicleBillingId != 0){
+                trip.setVehicleBillingId(vehicleBillingId);
+            }
+            Long receiptId = receiptDetailsService.create(trip,request.getReceiptDetails());
+            if(receiptId != 0)
+            {
+                trip.setReceiptDetailsId(receiptId);
+            }
             return tripRepository.save(trip);
         }
 
@@ -48,27 +57,13 @@ public class TripDetailsServiceImpl implements TripDetailsService {
                 Trip trip,
                 TripRequest request) {
 
-            dispatchDetailsService.create(
-                    trip,
-                    request.getDispatchDetails()
-            );
 
             tripDestinationService.addDestination(trip.getTripId(),request.getToCityId());
 
-            invoiceService.create(
-                    trip,
-                    request.getMaterialInvoice()
-            );
-
-            receiptDetailsService.create(
-                    trip,
-                    request.getReceiptDetails()
-            );
-
-            ewayDetailsService.create(
-                    trip,
-                    request.getEWayDetails()
-            );
+//            receiptDetailsService.create(
+//                    trip,
+//                    request.getReceiptDetails()
+//            );
 
             tripStatusService.create(
                     trip,

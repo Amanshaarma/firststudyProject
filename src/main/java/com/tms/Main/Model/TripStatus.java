@@ -13,7 +13,12 @@ import java.time.LocalDateTime;
         indexes = {
                 @Index(name = "idx_trip_status_company_id", columnList = "company_id"),
                 @Index(name = "idx_trip_status_trip_id", columnList = "trip_id"),
-                @Index(name = "idx_trip_status_date", columnList = "date")
+                @Index(name = "idx_trip_status_date", columnList = "date"),
+                @Index(
+                        name = "uq_trip_status_type",
+                        columnList = "trip_id, status_type",
+                        unique = true
+                )
         }
 )
 @Getter

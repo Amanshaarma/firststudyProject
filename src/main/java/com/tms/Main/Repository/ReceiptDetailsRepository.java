@@ -12,5 +12,4 @@ public interface ReceiptDetailsRepository
 
     List<ReceiptDetails> findByCompanyId(Long companyId);
 
-    List<ReceiptDetails> findByTripId(Long tripId);
 }

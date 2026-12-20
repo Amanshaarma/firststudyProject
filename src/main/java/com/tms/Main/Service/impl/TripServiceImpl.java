@@ -22,7 +22,7 @@ public class TripServiceImpl implements TripCreationService {
     @Transactional
     public ApiResponsePattern<Object> createTrip(TripTransactionRequest request) {
 
-        validationService.validate(request);
+//        validationService.validate(request);
 
         /*
          * 1. Create Sales Voucher
