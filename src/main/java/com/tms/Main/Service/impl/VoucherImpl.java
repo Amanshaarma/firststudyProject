@@ -73,6 +73,9 @@ public class VoucherImpl implements VoucherService {
                                 .amount(entry.getAmount())
                                 .description(entry.getDescription())
                                 .companyId(request.getCompanyId())
+                                .rate(entry.getRate())
+                                .per(entry.getPer())
+                                .quality(entry.getQuality())
                                 .build())
                         .toList();
 

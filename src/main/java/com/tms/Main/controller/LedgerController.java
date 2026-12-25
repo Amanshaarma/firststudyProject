@@ -1,28 +1,18 @@
 package com.tms.Main.controller;
 
-import java.util.List;
-import java.util.Map;
-
-import org.springframework.data.domain.Page;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
-
 import com.tms.Main.Dto.LedgerRequestDTO;
 import com.tms.Main.Dto.LedgerResponseDTO;
 import com.tms.Main.Service.LedgerService;
 import com.tms.Main.enumData.GroupType;
 import com.tms.Main.response.ApiResponsePattern;
-
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/ledgers")
@@ -53,12 +43,13 @@ public class LedgerController {
          @RequestParam(required = false) List<String> select,   // ✅ column names
          @RequestParam(required = false) List<GroupType> groupType,
          @RequestParam(defaultValue = "0") int page,
-         @RequestParam(defaultValue = "20") int size) {
+         @RequestParam(defaultValue = "20") int size,
+         @RequestParam(defaultValue = "false")  boolean all) {
 
      return ResponseEntity.ok(
     		 ApiResponsePattern.success(
                      ledgerService.getAllLedgers(
-                             companyId, select, groupType, page, size)));
+                             companyId, select, groupType, page, size,all)));
  }
 
  // GET by ID

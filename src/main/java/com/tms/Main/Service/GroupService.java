@@ -1,20 +1,18 @@
 package com.tms.Main.Service;
 
-import java.util.List;
-import java.util.Map;
-
-import jakarta.validation.Valid;
-import org.springframework.data.domain.Page;
-
 import com.tms.Main.Dto.GroupRequestDTO;
 import com.tms.Main.Dto.GroupResponseDTO;
+import org.springframework.data.domain.Page;
+
+import java.util.List;
+import java.util.Map;
 
 public interface GroupService {
 	GroupResponseDTO addGroup(GroupRequestDTO request);
 
     Map<String, Object> getGroupById(Long groupId,List<String> select);
 
-	Page<Map<String, Object>> getGroups(Long companyId, List<String> select, int page, int size);
+	Page<Map<String, Object>> getGroups(Long companyId, List<String> select, int page, int size, boolean all);
 
 	Page<GroupResponseDTO> getGroupsByParentId(Long parentGroupId, int page, int size);
 

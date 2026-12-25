@@ -1,19 +1,17 @@
 package com.tms.Main.controller;
 
-import java.util.List;
-import java.util.Map;
-
+import com.tms.Main.Dto.GroupRequestDTO;
+import com.tms.Main.Dto.GroupResponseDTO;
+import com.tms.Main.Service.GroupService;
+import com.tms.Main.response.ApiResponsePattern;
+import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import com.tms.Main.Dto.GroupRequestDTO;
-import com.tms.Main.Dto.GroupResponseDTO;
-import com.tms.Main.Service.GroupService;
-import com.tms.Main.response.ApiResponsePattern;
-
-import jakarta.validation.Valid;
+import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/groups")
@@ -46,9 +44,9 @@ public class GroupController {
 	@GetMapping
 	public ResponseEntity<ApiResponsePattern<Page<Map<String, Object>>>> getGroups(
 			@RequestParam(required = true) Long companyId, @RequestParam(required = false) List<String> select,
-			@RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "20") int size) {
+			@RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "20") int size, @RequestParam(defaultValue = "false")  boolean all) {
 
-		return ResponseEntity.ok(ApiResponsePattern.success(groupService.getGroups(companyId, select, page, size)));
+		return ResponseEntity.ok(ApiResponsePattern.success(groupService.getGroups(companyId, select, page, size, all)));
 	}
 
 //	@GetMapping("/parent/{parentGroupId}")

@@ -65,10 +65,11 @@ public class LedgerServiceImpl implements LedgerService {
                                                    List<String> select,
                                                    List<GroupType> groupTypes,
                                                    int page,
-                                                   int size) {
+                                                   int size,boolean all) {
 
-        Pageable pageable = PageRequest.of(page, size, Sort.by("ledgerName").ascending());
-
+        Pageable pageable = all
+                ? Pageable.unpaged()
+                : PageRequest.of(page, size, Sort.by("ledgerName").ascending());
         Page<Ledger> ledgerPage;
 
         // Case 1 - Company + Group Types

@@ -34,19 +34,19 @@ public class TripDetailsServiceImpl implements TripDetailsService {
             trip.setPurchaseVoucherId(purchaseVoucherId);
             Long partyBilling = billingDetailsService.createPartyBilling(request.getPartyBilling(),request.getCompanyId());
 
-            if(partyBilling != 0){
+            if(partyBilling != null && partyBilling != 0){
                 trip.setPartyBillingDetailsId(partyBilling);
             }
             Long supplierBilling =billingDetailsService.createSupplierBilling(request.getSupplierBilling(),request.getCompanyId());
-            if(supplierBilling != 0){
+            if(supplierBilling != null && supplierBilling != 0){
                 trip.setSupplierBillingDetailsId(supplierBilling);
             }
             Long vehicleBillingId = vehicleBillingService.create(request.getVehicleBillingRequest()).getId();
-            if(vehicleBillingId != 0){
+            if(vehicleBillingId != null && vehicleBillingId != 0){
                 trip.setVehicleBillingId(vehicleBillingId);
             }
             Long receiptId = receiptDetailsService.create(trip,request.getReceiptDetails());
-            if(receiptId != 0)
+            if(receiptId != null && receiptId != 0)
             {
                 trip.setReceiptDetailsId(receiptId);
             }

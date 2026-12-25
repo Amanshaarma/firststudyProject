@@ -17,6 +17,10 @@ public class BillRefrenceImpl implements BillRefrenceService {
     @Override
     public void createBillReference(List<BillReferenceRequest> billReferenceRequest, Long voucherId) {
 
+        if (billReferenceRequest == null || billReferenceRequest.isEmpty()) {
+            return;
+        }
+
         List<BillReference> billReferences = billReferenceRequest
                 .stream()
                 .map(billRef -> BillReference.builder()

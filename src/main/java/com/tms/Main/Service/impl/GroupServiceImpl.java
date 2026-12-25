@@ -1,21 +1,10 @@
 package com.tms.Main.Service.impl;
 
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-
-import com.tms.Main.Expection.ForbiddenException;
-import com.tms.Main.Expection.ResourceNotFoundException;
-import com.tms.Main.util.ValidColumns;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
-import org.springframework.stereotype.Service;
-
 import com.tms.Main.Dto.GroupRequestDTO;
 import com.tms.Main.Dto.GroupResponseDTO;
 import com.tms.Main.Expection.ConflictException;
+import com.tms.Main.Expection.ForbiddenException;
+import com.tms.Main.Expection.ResourceNotFoundException;
 import com.tms.Main.Mapper.GroupMapper;
 import com.tms.Main.Model.CompanyProfiles;
 import com.tms.Main.Model.GlobalGroup;
@@ -24,8 +13,17 @@ import com.tms.Main.Repository.CompanyRepository;
 import com.tms.Main.Repository.GlobalGroupRepository;
 import com.tms.Main.Repository.GroupRepository;
 import com.tms.Main.Service.GroupService;
-
+import com.tms.Main.util.ValidColumns;
 import jakarta.transaction.Transactional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 @Service
 public class GroupServiceImpl implements GroupService {
@@ -103,8 +101,10 @@ public class GroupServiceImpl implements GroupService {
 	}
 
 	@Override
-	public Page<Map<String, Object>> getGroups(Long companyId, List<String> select, int page, int size) {
-		Pageable pageable = PageRequest.of(page, size);
+	public Page<Map<String, Object>> getGroups(Long companyId, List<String> select, int page, int size,boolean all) {
+        Pageable pageable = all
+                ? Pageable.unpaged()
+                : PageRequest.of(page, size);
 
 		Page<Group> groupPage = (companyId != null) ? groupRepository.findByCompanyProfileCompanyId(companyId, pageable)
 				: groupRepository.findAll(pageable);
