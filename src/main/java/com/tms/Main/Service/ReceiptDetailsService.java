@@ -4,5 +4,5 @@ import com.tms.Main.Dto.ReceiptDetailsRequest;
 import com.tms.Main.Model.Trip;
 
 public interface ReceiptDetailsService {
-    public void create(Trip trip, ReceiptDetailsRequest receiptDetails);
+    public Long create(Trip trip, ReceiptDetailsRequest receiptDetails);
 }

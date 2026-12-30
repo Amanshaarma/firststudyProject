@@ -1,7 +1,6 @@
 package com.tms.Main.Dto;
 
 
-
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -20,5 +19,11 @@ public class VoucherEntryRequest {
     private BigDecimal amount;
 
     private String description;
+
+    private Long quality;
+
+    private Long rate;
+
+    private String per;
 
 }

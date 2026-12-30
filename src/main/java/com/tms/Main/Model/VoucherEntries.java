@@ -45,6 +45,15 @@ public class VoucherEntries {
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
+    @Column(name = "quality")
+    private Long quality;
+
+    @Column(name = "rate")
+    private Long rate;
+
+    @Column(name = "per")
+    private String per;
+
     @PrePersist
     protected void onCreate() {
         createdAt = LocalDateTime.now();

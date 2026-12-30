@@ -8,19 +8,26 @@ import com.tms.Main.Repository.TripStatusRepository;
 import com.tms.Main.Service.TripStatusService;
 import com.tms.Main.enumData.StatusType;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
-
+import java.util.Objects;
 
 @Service
+@Slf4j
 @RequiredArgsConstructor
 public class TripStatusImpl implements TripStatusService {
+
+    private static final int MAX_STATUSES = 4;
 
     private final TripStatusRepository repository;
     private final TripStatusMapper mapper;
 
+    @Override
+    @Transactional
     public void create(
             Trip trip,
             TripStatusRequest ulPoint,
@@ -28,42 +35,30 @@ public class TripStatusImpl implements TripStatusService {
             TripStatusRequest podRcv,
             TripStatusRequest podSubmit) {
 
-        List<TripStatus> statuses = new ArrayList<>(4);
+        Objects.requireNonNull(trip, "Trip must not be null");
+        Objects.requireNonNull(trip.getTripId(), "Trip ID must not be null");
+        Objects.requireNonNull(trip.getCompanyId(), "Company ID must not be null");
 
-        addStatus(
-                statuses,
-                trip,
-                ulPoint,
-                StatusType.UL_POINT
-        );
+        List<TripStatus> statuses = new ArrayList<>(MAX_STATUSES);
 
-        addStatus(
-                statuses,
-                trip,
-                tripCompleted,
-                StatusType.TRIP_COMPLETED
-        );
+        addStatus(statuses, trip, ulPoint, StatusType.UL_POINT);
+        addStatus(statuses, trip, tripCompleted, StatusType.TRIP_COMPLETED);
+        addStatus(statuses, trip, podRcv, StatusType.POD_RECEIVED);
+        addStatus(statuses, trip, podSubmit, StatusType.POD_SUBMITTED);
 
-        addStatus(
-                statuses,
-                trip,
-                podRcv,
-                StatusType.POD_RECEIVED
-        );
-
-        addStatus(
-                statuses,
-                trip,
-                podSubmit,
-                StatusType.POD_SUBMITTED
-        );
-        System.out.println(statuses);
-        if (!statuses.isEmpty() && statuses.size() <= 4) {
-            repository.saveAll(statuses);
+        if (statuses.isEmpty()) {
+            log.debug("No trip statuses provided for tripId={}", trip.getTripId());
+            return;
         }
-        else {
-            throw  new RuntimeException(statuses.toString());
-        }
+        log.debug("All status {}",statuses);
+
+        repository.saveAll(statuses);
+
+        log.debug(
+                "Successfully created {} statuses for tripId={}",
+                statuses.size(),
+                trip.getTripId()
+        );
     }
 
     private void addStatus(
@@ -76,8 +71,8 @@ public class TripStatusImpl implements TripStatusService {
             return;
         }
 
-        TripStatus status =
-                mapper.toEntity(request);
+        TripStatus status = mapper.toEntity(request);
+
         status.setDate(request.getStatusDate());
         status.setCompanyId(trip.getCompanyId());
         status.setTripId(trip.getTripId());

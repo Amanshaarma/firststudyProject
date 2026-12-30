@@ -6,7 +6,6 @@ import com.tms.Main.Model.ReceiptDetails;
 import com.tms.Main.Model.Trip;
 import com.tms.Main.Repository.ReceiptDetailsRepository;
 import com.tms.Main.Service.ReceiptDetailsService;
-import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -17,20 +16,19 @@ public class ReceiptDetailsImpl implements ReceiptDetailsService {
     private final ReceiptDetailsRepository repository;
     private final ReceiptDetailsMapper mapper;
 
-    public void create(
+    public Long create(
             Trip trip,
             ReceiptDetailsRequest request) {
 
         if (request == null) {
-            return;
+            return null;
         }
 
         ReceiptDetails receipt =
                 mapper.toEntity(request);
 
         receipt.setCompanyId(trip.getCompanyId());
-        receipt.setTripId(trip.getTripId());
 
-        repository.save(receipt);
+        return repository.save(receipt).getReceiptId();
     }
 }
