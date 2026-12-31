@@ -1,6 +1,7 @@
 package com.tms.Main.Repository;
 
 import com.tms.Main.Model.LrParty;
+import com.tms.Main.Repository.CustomRepositoryImpl.LrPartyRepositoryCustom;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

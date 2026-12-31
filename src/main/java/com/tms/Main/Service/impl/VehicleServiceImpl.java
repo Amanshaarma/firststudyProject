@@ -9,24 +9,26 @@ import com.tms.Main.Expection.ConstraintViolationException;
 import com.tms.Main.Expection.ResourceNotFoundException;
 import com.tms.Main.Expection.UnprocessableContentException;
 import com.tms.Main.Mapper.VehicleMapper;
-import com.tms.Main.Model.Vehicle;
 import com.tms.Main.Model.Ledger;
+import com.tms.Main.Model.Vehicle;
 import com.tms.Main.Repository.CompanyRepository;
 import com.tms.Main.Repository.LedgerRepository;
 import com.tms.Main.Repository.TripsRepository;
 import com.tms.Main.Repository.VehicleRepository;
 import com.tms.Main.util.ValidColumns;
-import jakarta.validation.ValidationException;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.http.HttpStatus;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-import java.util.*;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 /**
  * Vehicle Service - Business Logic Layer
@@ -243,7 +245,7 @@ public class VehicleServiceImpl {
     private void validateLedgerBelongsToCompany(Long ledgerId, Long companyId) {
         Ledger ledger = ledgerRepository.findById(ledgerId).orElseThrow(() -> new ResourceNotFoundException("Ledger not found with ID: " + ledgerId + " LEDGER_NOT_FOUND"));
 
-        if (!ledger.getCompanyProfile().getCompanyId().equals(companyId)) {
+        if (!ledger.getCompanyId().equals(companyId)) {
             throw new ResourceNotFoundException("ownerLedgerId " + ledgerId + " does not belong to companyId " + companyId + " LEDGER_COMPANY_MISMATCH");
         }
     }

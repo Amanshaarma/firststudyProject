@@ -1,9 +1,11 @@
 package com.tms.Main.Model;
 
 
-import com.tms.Main.enumData.GstRegistrationType;
+import com.tms.Main.enumData.GstRegType;
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.time.LocalDateTime;
 
@@ -41,9 +43,10 @@ public class BillingDetails {
     @Column(name = "address_ln2", length = 255)
     private String addressLn2;
 
-    @Column(name = "gst_registration_type", length = 50)
     @Enumerated(EnumType.STRING)
-    private GstRegistrationType gstRegistrationType;
+    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
+    @Column(name = "gst_reg_type", columnDefinition = "gst_reg_type_t")
+    private GstRegType  gstRegistrationType;
 
     @Column(name = "gst_no", length = 50)
     private String gstNo;

@@ -75,7 +75,7 @@ public class VoucherImpl implements VoucherService {
                                 .companyId(request.getCompanyId())
                                 .rate(entry.getRate())
                                 .per(entry.getPer())
-                                .quality(entry.getQuality())
+                                .quantity(entry.getQuantity())
                                 .build())
                         .toList();
 

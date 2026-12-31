@@ -2,9 +2,9 @@ spring:
   application:
     name: firststudyProject
   datasource:
-    url: '${DATABASE_URL}'
-    username: '${DATABASE_USERNAME}'
-    password: '${DATABASE_PASSWORD}'
+    url: jdbc:postgresql://db.slwuqkexpmwhifdykomw.supabase.co:5432/postgres?user=postgres
+    username: postgres
+    password: ingtW3fw8cBvXVbl
     driver-class-name: org.postgresql.Driver
     hikari:
       minimum-idle: 1
@@ -16,8 +16,8 @@ spring:
       connection-timeout: 30000
   security:
     user:
-      name: '${SWAGGER_USERNAME}'
-      password: '${SWAGGER_PASSWORD}'
+      name: CryPmin@436AMShar
+      password: $2a$10$3qMjV2Aw6FwZGNSZnDwqZ.74tBgv9sGVy2zHR/CNlQp0rlfZWMdyW
   jpa:
     hibernate:
       ddl-auto: none
@@ -50,8 +50,8 @@ management:
       show-details: always
 logging:
   level:
-    org:
-      hibernate:
-        orm:
-          connections:
-            pooling: ERROR
+    root: INFO
+    com.tms.Main: DEBUG
+    org.springframework: WARN
+    org.hibernate.SQL: DEBUG
+

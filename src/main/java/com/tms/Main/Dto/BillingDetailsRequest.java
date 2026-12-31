@@ -1,6 +1,6 @@
 package com.tms.Main.Dto;
 
-import com.tms.Main.enumData.GstRegistrationType;
+import com.tms.Main.enumData.GstRegType;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -22,7 +22,7 @@ public class BillingDetailsRequest {
 
     private String addressLn2;
 
-    private GstRegistrationType gstRegistrationType;
+    private GstRegType gstRegistrationType;
 
     private String gstNo;
 

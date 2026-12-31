@@ -30,12 +30,11 @@ public class Ledger {
 	@Column(name = "ledger_id")
 	private Long ledgerId;
 
-	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "company_id", nullable = false)
-	private CompanyProfiles companyProfile;
+	@Column(name = "company_id", nullable = false)
+	private Long companyId;
 
-	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "group_id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "group_id")
 	private Group group;
 
 	@Column(name = "ledger_name", nullable = false)
