@@ -1,25 +1,22 @@
 package com.tms.Main.Model;
 
 
+import com.tms.Main.enumData.LrType;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Pattern;
-import jakarta.validation.constraints.Size;
 import lombok.*;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.annotations.UpdateTimestamp;
+import org.hibernate.type.SqlTypes;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
-@Table(
-        name = "lr_book",
-        indexes = {
-                @Index(name = "idx_lr_book_company_id", columnList = "company_id"),
-                @Index(name = "idx_lr_book_vehicle_id", columnList = "vehicle_id"),
-                @Index(name = "idx_lr_book_trip_id", columnList = "trip_id"),
-                @Index(name = "idx_lr_book_lr_date", columnList = "lr_date")
-        }
-)
+@Table(name = "lr_book")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -32,20 +29,32 @@ public class LrBook {
     @Column(name = "lr_id")
     private Long lrId;
 
-    @Column(name = "company_id", nullable = false)
-    private Long companyId;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "company_id", nullable = false)
+    private CompanyProfiles company;
 
     @Column(name = "lr_date", nullable = false)
     private LocalDate lrDate;
 
-    @Column(name = "lr_no", nullable = false)
-    @NotBlank
-    @Size(max = 50)
-    @Pattern(regexp = "^[A-Za-z0-9/\\-]+$", message = "lrNo may contain letters, digits, '/' and '-'")
+    @Column(name = "lr_no", nullable = false, length = 100)
     private String lrNo;
 
-    @Column(name = "vehicle_id")
-    private Long vehicleId;
+    @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
+    @Column(name = "lr_type", nullable = false, columnDefinition = "lr_type")
+    private LrType lrType;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "vehicle_id", nullable = false)
+    private Vehicle vehicle;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "trip_id")
+    private Trip trip;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "vehicle_billing_id")
+    private VehicleBilling vehicleBilling;
 
     @Column(name = "from_city")
     private String fromCity;
@@ -53,16 +62,11 @@ public class LrBook {
     @Column(name = "to_city")
     private String toCity;
 
-    @Column(name = "consignee_id")
-    private Long consigneeId;
-
-    @Column(name = "consignor_id")
-    private Long consignorId;
-
+    // Consignee
     @Column(name = "consignee_name")
     private String consigneeName;
 
-    @Column(name = "consignee_address")
+    @Column(name = "consignee_address", columnDefinition = "text")
     private String consigneeAddress;
 
     @Column(name = "consignee_address_ln1")
@@ -71,13 +75,14 @@ public class LrBook {
     @Column(name = "consignee_address_ln2")
     private String consigneeAddressLn2;
 
-    @Column(name = "consignee_gst_no")
+    @Column(name = "consignee_gst_no", length = 20)
     private String consigneeGstNo;
 
+    // Consignor
     @Column(name = "consignor_name")
     private String consignorName;
 
-    @Column(name = "consignor_address")
+    @Column(name = "consignor_address", columnDefinition = "text")
     private String consignorAddress;
 
     @Column(name = "consignor_address_ln1")
@@ -86,36 +91,56 @@ public class LrBook {
     @Column(name = "consignor_address_ln2")
     private String consignorAddressLn2;
 
-    @Column(name = "consignor_gst_no")
+    @Column(name = "consignor_gst_no", length = 20)
     private String consignorGstNo;
 
-    @Column(name = "material_id")
-    private Long materialId;
+    // Weights
+    @Column(name = "net_weight")
+    private BigDecimal netWeight;
 
-    @Column(name = "created_at", nullable = false, updatable = false)
-    private LocalDateTime createdAt;
+    @Column(name = "gross_weight")
+    private BigDecimal grossWeight;
 
-    @Column(name = "updated_at", nullable = false)
-    private LocalDateTime updatedAt;
+    @Column(name = "tare_weight")
+    private BigDecimal tareWeight;
 
-    /*
-     * One Trip can contain many LR records.
-     * lr_book is the owning side because trip_id
-     * is stored in the lr_book table.
-     */
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "trip_id")
-    private Trip trip;
+    // LrBook (import jakarta.persistence.Version is covered by jakarta.persistence.*)
+    @Version
+    private Long version;
 
-    @PrePersist
-    protected void onCreate() {
-        LocalDateTime now = LocalDateTime.now();
-        createdAt = now;
-        updatedAt = now;
+    // Audit
+    @CreationTimestamp
+    @Column(name = "created_at", updatable = false)
+    private OffsetDateTime createdAt;
+
+    @UpdateTimestamp
+    @Column(name = "updated_at")
+    private OffsetDateTime updatedAt;
+
+    @OneToMany(mappedBy = "lrBook", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
+    private List<LrMaterials> materials = new ArrayList<>();
+
+    public void addMaterial(LrMaterials material) {
+        materials.add(material);
+        material.setLrBook(this);
     }
 
-    @PreUpdate
-    protected void onUpdate() {
-        updatedAt = LocalDateTime.now();
+    @OneToMany(mappedBy = "lrBook", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
+    private List<LrEwayBills> ewayBills = new ArrayList<>();
+
+    public void addEwayBill(LrEwayBills ewayBill){
+        ewayBills.add(ewayBill);
+        ewayBill.setLrBook(this);
+    }
+
+    @OneToMany(mappedBy = "lrBook", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
+    private List<LrInvoices> invoices = new ArrayList<>();
+
+    public void addInvoice(LrInvoices invoice) {
+        invoices.add(invoice);
+        invoice.setLrBook(this);
     }
 }

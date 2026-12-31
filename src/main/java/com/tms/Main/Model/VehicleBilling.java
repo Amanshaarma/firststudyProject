@@ -14,17 +14,18 @@ public class VehicleBilling {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
     private Long id;
 
     @Column(name = "vehicle_no", nullable = false)
     private String vehicleNo;
 
-    @Column(name = "vehicle_type", nullable = false)
+    @Column(name = "vehicle_type")
     private String vehicleType;
 
-    @Column(name = "driver_name", nullable = false)
+    @Column(name = "driver_name")
     private String driverName;
 
-    @Column(name = "driver_mob_no", nullable = false, length = 20)
+    @Column(name = "driver_mob_no", length = 20)
     private String driverMobNo;
 }
