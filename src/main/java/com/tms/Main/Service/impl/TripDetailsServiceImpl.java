@@ -14,14 +14,11 @@ public class TripDetailsServiceImpl implements TripDetailsService {
 
         private final TripsRepository tripRepository;
         private final TripMapper tripMapper;
-        private final DispatchDetailsServies dispatchDetailsService;
-        private final MaterialDetailsServiceImpl invoiceService;
         private final ReceiptDetailsService receiptDetailsService;
-        private final EwayDetailsService ewayDetailsService;
         private final TripStatusService tripStatusService;
-        private  final  TripDestinationService tripDestinationService;
-        private final  BillingDetailsService billingDetailsService;
-        private  final VehicleBillingService vehicleBillingService;
+        private final TripDestinationService tripDestinationService;
+        private final BillingDetailsService billingDetailsService;
+        private final VehicleBillingService vehicleBillingService;
 
 
         public Trip createTrip(
