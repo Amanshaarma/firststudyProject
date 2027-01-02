@@ -45,8 +45,8 @@ public class VoucherEntries {
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
-    @Column(name = "quality")
-    private Long quality;
+    @Column(name = "quantity")
+    private Long quantity;
 
     @Column(name = "rate")
     private Long rate;

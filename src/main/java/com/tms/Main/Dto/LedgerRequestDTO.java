@@ -17,14 +17,14 @@ import java.math.BigDecimal;
 @Data
 public class LedgerRequestDTO {
 
-	@NotNull(message = "Company ID is required")
-	private Long companyId;
+    @NotNull(message = "Company ID is required")
+    private Long companyId;
 
-	@NotNull(message = "Group ID is required")
-	private Long groupId;
+    @NotNull(message = "Group ID is required")
+    private Long groupId;
 
-	@NotBlank(message = "Ledger name is required")
-	private String ledgerName;
+    @NotBlank(message = "Ledger name is required")
+    private String ledgerName;
 
     private LedgerType typeOfLedger;
     private TaxType taxType;
@@ -33,35 +33,37 @@ public class LedgerRequestDTO {
     @JsonProperty("isGstApplicable")
     private Boolean isGstApplicable;
 
-    @Pattern(regexp = "^[A-Za-z0-9]{1,8}$", message = "hsnSac must be alphanumeric, max 8 characters")
+    @Pattern(regexp = "^$|^[A-Za-z0-9]{1,8}$", message = "hsnSac must be alphanumeric, max 8 characters")
     private String hsnSac;
 
     @DecimalMin(value = "0.0", message = "gstRate must be 0 or more")
+    @DecimalMax(value = "100.0", message = "gstRate must be 100 or less")
     @Digits(integer = 3, fraction = 2)
     private BigDecimal gstRate;
 
     private SupplyType typeOfSupply;
 
-	private BigDecimal openingBalance = BigDecimal.ZERO;
+    private BigDecimal openingBalance = BigDecimal.ZERO;
     private GstRegType gstRegType;
-	private Boolean isBillByBill = false;
-	private String mailingName;
-	private String address;
-	private String mobileNo;
-	private String emailId;
-	private String gstNo;
+    private Boolean isBillByBill = false;
+    private String mailingName;
+    private String address;
+    private String mobileNo;
+    @Email(message = "Invalid email address")
+    private String emailId;
+    private String gstNo;
 
-	@Pattern(
-			regexp = "^$|^[A-Z]{5}[0-9]{4}[A-Z]$",
-			message = "Invalid PAN number"
-	)
-	private String panNo;
+    @Pattern(
+            regexp = "^$|^[A-Z]{5}[0-9]{4}[A-Z]$",
+            message = "Invalid PAN number"
+    )
+    private String panNo;
 
-	private String bankAcNo;
-	private String ifscCode;
-	private String bankName;
-	private String bankAcHolderName;
-	private String branchName;
+    private String bankAcNo;
+    private String ifscCode;
+    private String bankName;
+    private String bankAcHolderName;
+    private String branchName;
     private String addressLine1;
     private String addressLine2;
     private String state;

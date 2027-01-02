@@ -20,7 +20,7 @@ public class VoucherEntryRequest {
 
     private String description;
 
-    private Long quality;
+    private Long quantity;
 
     private Long rate;
 
